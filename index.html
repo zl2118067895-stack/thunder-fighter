@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>雷霆战机 · Thunder Fighter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-badge">TF-09</span>
+        <h1>雷霆战机</h1>
+      </div>
+      <div class="top-actions">
+        <button id="btn-sound" class="icon-btn" title="开关音效" aria-label="开关音效">🔊 音效</button>
+        <button id="btn-pause" class="icon-btn" title="暂停 / 继续 (P)" aria-label="暂停">⏸ 暂停</button>
+      </div>
+    </header>
+
+    <main class="game-stage">
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="480" height="720"></canvas>
+
+        <!-- HUD Overlay -->
+        <div class="hud" id="hud">
+          <div class="hud-row">
+            <div class="stat-pill">
+              <span class="label">得分</span>
+              <span class="value" id="hud-score">0</span>
+            </div>
+            <div class="stat-pill">
+              <span class="label">关卡</span>
+              <span class="value" id="hud-stage">STAGE 1</span>
+            </div>
+            <div class="stat-pill">
+              <span class="label">最高</span>
+              <span class="value" id="hud-best">0</span>
+            </div>
+          </div>
+
+          <div class="hud-bars">
+            <div class="bar-group">
+              <span class="bar-label">装甲</span>
+              <div class="bar-track">
+                <div class="bar-fill hp-fill" id="hud-hp" style="width: 100%"></div>
+              </div>
+            </div>
+            <div class="hud-badges">
+              <span class="badge weapon-badge" id="hud-weapon">LV.1</span>
+              <span class="badge shield-badge" id="hud-shield">护盾 0</span>
+              <button class="badge bomb-badge" id="btn-bomb" title="释放超能核爆 (Space / B)">核爆 ×3</button>
+            </div>
+          </div>
+
+          <!-- Boss HP Bar -->
+          <div class="boss-bar-wrap hidden" id="boss-bar-wrap">
+            <div class="boss-bar-header">
+              <span id="boss-name">BOSS · 苍穹毁灭者</span>
+              <span id="boss-hp-text">100%</span>
+            </div>
+            <div class="boss-track">
+              <div class="boss-fill" id="boss-hp-fill" style="width: 100%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Boss Warning Banner -->
+        <div class="warning-banner hidden" id="warning-banner">
+          <div class="warning-title">⚠ WARNING ⚠</div>
+          <div class="warning-sub">高能反应接近 · BOSS 即将降临</div>
+        </div>
+
+        <!-- Start Overlay -->
+        <div class="overlay" id="start-overlay">
+          <div class="panel">
+            <div class="panel-tag">ARCADE SHOOT 'EM UP</div>
+            <h2>雷霆战机</h2>
+            <p class="subtitle">穿梭星海弹幕，升级战机火力与追踪僚机，击溃星际母舰！</p>
+            <div class="controls-grid">
+              <div class="ctrl-item"><strong>移动</strong><span>WASD / 方向键 / 鼠标或触屏拖动</span></div>
+              <div class="ctrl-item"><strong>核爆清屏</strong><span>Space / B / 右键 / 点击核爆按钮</span></div>
+              <div class="ctrl-item"><strong>暂停游戏</strong><span>P / Esc</span></div>
+            </div>
+            <div class="powerup-legend">
+              <span><i class="dot dot-p">P</i> 火力升级</span>
+              <span><i class="dot dot-s">S</i> 能量护盾</span>
+              <span><i class="dot dot-h">H</i> 修复装甲</span>
+              <span><i class="dot dot-b">B</i> 核爆补给</span>
+            </div>
+            <button id="btn-start" class="primary-btn">开始出击</button>
+          </div>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div class="overlay hidden" id="pause-overlay">
+          <div class="panel compact">
+            <h2>任务暂停</h2>
+            <p class="subtitle">战机已进入自动巡航待命状态</p>
+            <div class="btn-group">
+              <button id="btn-resume" class="primary-btn">继续战斗</button>
+              <button id="btn-restart-pause" class="secondary-btn">重新开始</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div class="overlay hidden" id="gameover-overlay">
+          <div class="panel compact">
+            <div class="panel-tag danger">MISSION FAILED</div>
+            <h2>战机坠毁</h2>
+            <div class="result-stats">
+              <div><span>本次得分</span><strong id="final-score">0</strong></div>
+              <div><span>到达关卡</span><strong id="final-stage">STAGE 1</strong></div>
+              <div><span>击毁敌机</span><strong id="final-kills">0</strong></div>
+              <div><span>历史最高</span><strong id="final-best">0</strong></div>
+            </div>
+            <button id="btn-restart" class="primary-btn">再次出击</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
